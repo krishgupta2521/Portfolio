@@ -1,34 +1,31 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaCode, FaShieldAlt, FaRocket, FaBrain, FaTerminal, FaLock } from 'react-icons/fa';
+import { FaShieldAlt, FaRocket, FaBrain, FaTerminal, FaLock, FaUserSecret } from 'react-icons/fa';
 import './About.css';
 
 const About = () => {
   const [activeTab, setActiveTab] = useState('about');
 
   const tabs = [
-    { id: 'about', label: 'About Me', icon: FaCode },
-    { id: 'mission', label: 'Mission', icon: FaRocket },
+    { id: 'about', label: 'About Me', icon: FaUserSecret },
+    { id: 'education', label: 'Education', icon: FaBrain },
     { id: 'values', label: 'Values', icon: FaShieldAlt }
   ];
 
   const skills = [
-    { name: 'Frontend Development', level: 90, icon: FaCode },
-    { name: 'Backend Development', level: 85, icon: FaTerminal },
-    { name: 'Cybersecurity', level: 80, icon: FaShieldAlt },
-    { name: 'Machine Learning', level: 75, icon: FaBrain },
-    { name: 'DevOps', level: 70, icon: FaRocket },
-    { name: 'Blockchain', level: 65, icon: FaLock }
+    { name: 'Cybersecurity & DFIR', level: 88, icon: FaShieldAlt },
+    { name: 'Digital Forensics', level: 85, icon: FaLock },
+    { name: 'Python / Bash / Java', level: 83, icon: FaTerminal },
+    { name: 'Network Security', level: 86, icon: FaBrain },
+    { name: 'Full Stack (React/Node)', level: 78, icon: FaRocket },
+    { name: 'OSINT & Threat Intel', level: 82, icon: FaUserSecret }
   ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
+      transition: { delayChildren: 0.3, staggerChildren: 0.2 }
     }
   };
 
@@ -37,10 +34,7 @@ const About = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
+      transition: { duration: 0.8, ease: "easeOut" }
     }
   };
 
@@ -56,48 +50,47 @@ const About = () => {
           >
             <div className="about-text">
               <p>
-                I'm a passionate developer with a deep love for technology and innovation. 
-                My journey began with curiosity about how things work, which led me to 
-                explore the fascinating world of programming and cybersecurity.
+                I'm <strong>Krish Gupta</strong>, a B.Tech Computer Science & Engineering student at 
+                Dronacharya College of Engineering, Gurugram. My passion lies at the intersection of 
+                cybersecurity, digital forensics, and software development.
               </p>
               <p>
-                With over 3 years of experience in full-stack development, I've worked on 
-                diverse projects ranging from web applications to security tools. I believe 
-                in writing clean, efficient code and constantly learning new technologies 
-                to stay ahead of the curve.
+                Currently serving as <strong>Technical Head at CyberCIA Forge</strong> — a cybersecurity 
+                community of 200+ students where I lead workshops, CTF challenges, and structured learning 
+                roadmaps covering DFIR, OSINT, and Ethical Hacking.
               </p>
               <p>
-                When I'm not coding, you'll find me exploring cybersecurity challenges, 
-                contributing to open-source projects, or sharing knowledge with the 
-                developer community.
+                I've worked as a <strong>Cybersecurity Intern at Haryana Police</strong> and as a 
+                <strong> Digital Forensics Analyst at Enreach Solution</strong>, assisting real 
+                high-profile forensic investigations in collaboration with CBI, DGGI, and CCI.
               </p>
             </div>
             <div className="about-highlights">
               <div className="highlight-item">
-                <span className="highlight-icon">🚀</span>
+                <span className="highlight-icon">🛡️</span>
                 <div>
-                  <h4>Innovation Driven</h4>
-                  <p>Always exploring cutting-edge technologies</p>
+                  <h4>ISC2 CC Certified</h4>
+                  <p>Certified in Cybersecurity principles & incident response</p>
                 </div>
               </div>
               <div className="highlight-item">
-                <span className="highlight-icon">🔒</span>
+                <span className="highlight-icon">🔍</span>
                 <div>
-                  <h4>Security Focused</h4>
-                  <p>Building secure and robust applications</p>
+                  <h4>Digital Forensics</h4>
+                  <p>Worked on real investigations with law enforcement agencies</p>
                 </div>
               </div>
               <div className="highlight-item">
-                <span className="highlight-icon">🤝</span>
+                <span className="highlight-icon">👥</span>
                 <div>
-                  <h4>Team Player</h4>
-                  <p>Collaborative approach to problem-solving</p>
+                  <h4>Community Leader</h4>
+                  <p>Leading 200+ students in cybersecurity education</p>
                 </div>
               </div>
             </div>
           </motion.div>
         );
-      case 'mission':
+      case 'education':
         return (
           <motion.div
             className="tab-content"
@@ -106,26 +99,31 @@ const About = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="mission-content">
-              <h3>My Mission</h3>
-              <p>
-                To create innovative solutions that make a positive impact on society 
-                while maintaining the highest standards of security and code quality.
-              </p>
+              <h3>Education</h3>
               <div className="mission-goals">
                 <div className="goal-item">
-                  <FaRocket className="goal-icon" />
-                  <h4>Innovate</h4>
-                  <p>Develop cutting-edge solutions using the latest technologies</p>
-                </div>
-                <div className="goal-item">
-                  <FaShieldAlt className="goal-icon" />
-                  <h4>Secure</h4>
-                  <p>Build applications with security as a core principle</p>
+                  <FaBrain className="goal-icon" />
+                  <div>
+                    <h4>B.Tech — Computer Science & Engineering</h4>
+                    <p>Dronacharya College of Engineering, Gurugram, Haryana</p>
+                    <span className="edu-date">Aug 2023 – Present</span>
+                  </div>
                 </div>
                 <div className="goal-item">
                   <FaBrain className="goal-icon" />
-                  <h4>Learn</h4>
-                  <p>Continuously expand knowledge and share with the community</p>
+                  <div>
+                    <h4>Senior Secondary (CBSE) — 89%</h4>
+                    <p>Gitarattan Global School, Rohini, Delhi</p>
+                    <span className="edu-date">April 2021 – March 2023</span>
+                  </div>
+                </div>
+                <div className="goal-item">
+                  <FaBrain className="goal-icon" />
+                  <div>
+                    <h4>High School (CBSE) — 94%</h4>
+                    <p>Gitarattan Global School, Rohini, Delhi</p>
+                    <span className="edu-date">April 2020 – March 2021</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -143,20 +141,20 @@ const About = () => {
               <h3>Core Values</h3>
               <div className="values-grid">
                 <div className="value-item">
-                  <h4>Excellence</h4>
-                  <p>Striving for the highest quality in everything I do</p>
-                </div>
-                <div className="value-item">
                   <h4>Integrity</h4>
-                  <p>Honest, transparent, and ethical in all interactions</p>
+                  <p>Ethical hacking with responsible disclosure and legal boundaries</p>
                 </div>
                 <div className="value-item">
-                  <h4>Growth</h4>
-                  <p>Continuous learning and personal development</p>
+                  <h4>Continuous Learning</h4>
+                  <p>Always expanding knowledge in evolving threat landscapes</p>
                 </div>
                 <div className="value-item">
-                  <h4>Collaboration</h4>
-                  <p>Working together to achieve common goals</p>
+                  <h4>Community</h4>
+                  <p>Sharing knowledge and building the next generation of security professionals</p>
+                </div>
+                <div className="value-item">
+                  <h4>Precision</h4>
+                  <p>Meticulous attention to detail in forensic investigations and code</p>
                 </div>
               </div>
             </div>
@@ -213,7 +211,7 @@ const About = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <h3>Technical Skills</h3>
+            <h3>Core Competencies</h3>
             <div className="skills-grid">
               {skills.map((skill, index) => (
                 <motion.div

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaCode } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaGlobe, FaShieldAlt } from 'react-icons/fa';
 import './Header.css';
 
 const Header = () => {
@@ -19,20 +19,20 @@ const Header = () => {
   const navItems = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Life Cycle', href: '#lifecycle' },
+    { name: 'Journey', href: '#lifecycle' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' }
   ];
 
   const socialLinks = [
-    { icon: FaGithub, href: 'https://github.com', label: 'GitHub' },
-    { icon: FaLinkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: FaTwitter, href: 'https://twitter.com', label: 'Twitter' }
+    { icon: FaGithub, href: 'https://github.com/krishgupta2521', label: 'GitHub' },
+    { icon: FaLinkedin, href: 'https://linkedin.com/in/krishggupta/', label: 'LinkedIn' },
+    { icon: FaGlobe, href: 'https://mranony.xyz', label: 'Website' }
   ];
 
   return (
-    <motion.header 
+    <motion.header
       className={`header ${isScrolled ? 'scrolled' : ''}`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -40,26 +40,26 @@ const Header = () => {
     >
       <div className="container">
         <div className="header-content">
-          <motion.div 
+          <motion.div
             className="logo"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
           >
-            <FaCode className="logo-icon" />
-            <span className="logo-text">Portfolio</span>
+            <FaShieldAlt className="logo-icon" />
+            <span className="logo-text">Krish Gupta</span>
           </motion.div>
 
           <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>
             <ul className="nav-list">
               {navItems.map((item, index) => (
-                <motion.li 
+                <motion.li
                   key={item.name}
                   className="nav-item"
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <a 
+                  <a
                     href={item.href}
                     className="nav-link"
                     onClick={() => setIsMenuOpen(false)}
@@ -90,7 +90,7 @@ const Header = () => {
             ))}
           </div>
 
-          <button 
+          <button
             className="menu-toggle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"

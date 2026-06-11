@@ -80,13 +80,27 @@
 
 .hero-title {
   font-family: 'Orbitron', monospace;
-  font-size: 3.5rem;
+  font-size: 3.2rem;
   font-weight: 900;
   line-height: 1.2;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 2px;
+}
+
+.name-highlight {
+  color: #00ff00;
+  text-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 25px;
+  color: #aaaaaa;
+  min-height: 2rem;
 }
 
 .typing-text {
@@ -111,8 +125,13 @@
 .hero-buttons {
   display: flex;
   gap: 20px;
-  margin-bottom: 60px;
+  margin-bottom: 40px;
   flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  text-decoration: none;
 }
 
 .btn-primary,
@@ -155,7 +174,7 @@
 
 .hero-stats {
   display: flex;
-  gap: 40px;
+  gap: 30px;
   flex-wrap: wrap;
 }
 

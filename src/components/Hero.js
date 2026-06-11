@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaCode, FaTerminal } from 'react-icons/fa';
+import { FaCode, FaGlobe } from 'react-icons/fa';
 import './Hero.css';
 
-// Define texts array outside the component so it's not recreated on each render
 const TYPING_TEXTS = [
+  "Cybersecurity Enthusiast",
+  "Digital Forensics Analyst",
+  "Technical Head @ CyberCIA",
+  "Ethical Hacker",
   "Full Stack Developer",
-  "React Specialist", 
-  "Node.js Expert",
-  "Tech Innovator",
-  "Code Hacker"
 ];
 
 const Hero = () => {
@@ -40,16 +39,13 @@ const Hero = () => {
     }, typeSpeed);
 
     return () => clearTimeout(timer);
-  }, [currentText, currentIndex, isDeleting]); // Since TYPING_TEXTS is constant, it doesn't need to be in deps
+  }, [currentText, currentIndex, isDeleting]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
+      transition: { delayChildren: 0.3, staggerChildren: 0.2 }
     }
   };
 
@@ -58,10 +54,7 @@ const Hero = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
+      transition: { duration: 0.8, ease: "easeOut" }
     }
   };
 
@@ -102,50 +95,62 @@ const Hero = () => {
           </motion.div>
 
           <motion.h1 className="hero-title" variants={itemVariants}>
-            I'm a{' '}
+            I'm{' '}
+            <span className="name-highlight">Krish Gupta</span>
+          </motion.h1>
+
+          <motion.h2 className="hero-subtitle" variants={itemVariants}>
             <span className="typing-text">
               {currentText}
               <span className="cursor">|</span>
             </span>
-          </motion.h1>
+          </motion.h2>
 
           <motion.p className="hero-description" variants={itemVariants}>
-            Passionate about creating innovative solutions, exploring cybersecurity,
-            and pushing the boundaries of technology. Welcome to my digital space
-            where code meets creativity.
+            B.Tech CSE student at Dronacharya College of Engineering. Technical Head at CyberCIA Forge, 
+            Cybersecurity Intern at Haryana Police, and Digital Forensics Analyst. 
+            ISC2 Certified | Google Cybersecurity Professional.
           </motion.p>
 
           <motion.div className="hero-buttons" variants={itemVariants}>
-            <motion.button
+            <motion.a
+              href="#projects"
               className="btn-primary"
               whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 0, 0.5)" }}
               whileTap={{ scale: 0.95 }}
             >
               <FaCode />
               View My Work
-            </motion.button>
-            <motion.button
+            </motion.a>
+            <motion.a
+              href="https://mranony.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-secondary"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FaTerminal />
-              Download CV
-            </motion.button>
+              <FaGlobe />
+              mranony.xyz
+            </motion.a>
           </motion.div>
 
           <motion.div className="hero-stats" variants={itemVariants}>
             <div className="stat-item">
-              <div className="stat-number">50+</div>
-              <div className="stat-label">Projects</div>
+              <div className="stat-number">200+</div>
+              <div className="stat-label">CyberCIA Students</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">4+</div>
+              <div className="stat-label">Real Projects</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">2</div>
+              <div className="stat-label">Certifications</div>
             </div>
             <div className="stat-item">
               <div className="stat-number">3+</div>
-              <div className="stat-label">Years Experience</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number">24/7</div>
-              <div className="stat-label">Learning Mode</div>
+              <div className="stat-label">Internships</div>
             </div>
           </motion.div>
         </motion.div>
@@ -163,30 +168,38 @@ const Hero = () => {
                 <span className="btn yellow"></span>
                 <span className="btn green"></span>
               </div>
-              <span className="terminal-title">portfolio@terminal:~$</span>
+              <span className="terminal-title">krish@portfolio:~$</span>
             </div>
             <div className="terminal-body">
               <div className="terminal-line">
                 <span className="prompt">$</span>
                 <span className="command">whoami</span>
               </div>
-              <div className="terminal-output">developer@portfolio</div>
+              <div className="terminal-output">krish-gupta // ISC2 CC | Technical Head @ CyberCIA</div>
               <div className="terminal-line">
                 <span className="prompt">$</span>
                 <span className="command">cat skills.txt</span>
               </div>
               <div className="terminal-output">
-                JavaScript, Python, React, Node.js<br/>
-                Cybersecurity, Linux, Docker<br/>
-                Machine Learning, Blockchain
+                Python, Java, Bash, SQL, JS, HTML/CSS<br/>
+                Wireshark, Nmap, Burp Suite, Metasploit<br/>
+                Digital Forensics, OSINT, DFIR, SIEM
               </div>
               <div className="terminal-line">
                 <span className="prompt">$</span>
-                <span className="command">ls achievements/</span>
+                <span className="command">ls certifications/</span>
               </div>
               <div className="terminal-output">
-                hackathon-winner/  open-source-contributor/<br/>
-                security-certified/  tech-speaker/
+                isc2-cc/  google-cybersecurity/<br/>
+                hackaccino-finalist/  hackbpit-finalist/
+              </div>
+              <div className="terminal-line">
+                <span className="prompt">$</span>
+                <span className="command">cat contact.txt</span>
+              </div>
+              <div className="terminal-output">
+                📧 krishgupta2521@gmail.com<br/>
+                🌐 mranony.xyz
               </div>
               <div className="terminal-line">
                 <span className="prompt">$</span>

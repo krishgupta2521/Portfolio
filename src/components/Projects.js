@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaCode, FaShieldAlt, FaRocket, FaBrain, FaGamepad, FaMobile } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaCode, FaShieldAlt, FaRocket, FaBrain } from 'react-icons/fa';
 import './Projects.css';
 
 const Projects = () => {
@@ -8,132 +8,92 @@ const Projects = () => {
 
   const filters = [
     { id: 'all', label: 'All Projects', icon: FaCode },
-    { id: 'web', label: 'Web Apps', icon: FaCode },
     { id: 'security', label: 'Security', icon: FaShieldAlt },
-    { id: 'mobile', label: 'Mobile', icon: FaMobile },
-    { id: 'ai', label: 'AI/ML', icon: FaBrain },
-    { id: 'game', label: 'Games', icon: FaGamepad }
+    { id: 'forensics', label: 'Forensics', icon: FaBrain },
+    { id: 'ai', label: 'AI/ML', icon: FaRocket },
+    { id: 'tools', label: 'Tools', icon: FaCode },
   ];
 
   const projects = [
     {
       id: 1,
-      title: 'SecureChat Pro',
+      title: 'CyberShell',
       category: 'security',
-      description: 'End-to-end encrypted messaging application with advanced security features including perfect forward secrecy and zero-knowledge architecture.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React', 'Node.js', 'WebRTC', 'Crypto.js', 'MongoDB'],
-      features: ['End-to-end encryption', 'Perfect forward secrecy', 'Zero-knowledge architecture', 'Real-time messaging'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      description: 'A unified cybersecurity toolkit with 20+ modules, used by 200+ learners and analysts. Features tool summaries, payload generation, packet analysis, command explanation, hashing, and OSINT automation. Containerized 8+ security modules using Docker microservices.',
+      technologies: ['React.js', 'Node.js', 'Python', 'MongoDB', 'Docker'],
+      features: [
+        '20+ integrated security modules',
+        'Docker microservices — 95% reduced system interference',
+        'Used by 200+ learners & analysts',
+        'Payload generation, packet analysis, OSINT automation'
+      ],
+      github: 'https://github.com/krishgupta2521',
+      demo: 'https://mranony.xyz',
       status: 'completed',
-      year: '2024'
+      year: 'Oct 2025'
     },
     {
       id: 2,
-      title: 'AI Code Reviewer',
-      category: 'ai',
-      description: 'Machine learning-powered code review tool that automatically detects bugs, security vulnerabilities, and suggests improvements.',
-      image: '/api/placeholder/400/300',
-      technologies: ['Python', 'TensorFlow', 'React', 'FastAPI', 'Docker'],
-      features: ['Automated bug detection', 'Security vulnerability scanning', 'Code quality metrics', 'Integration with Git'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-      status: 'in-progress',
-      year: '2024'
+      title: 'UFDR Forensic Analysis Tool',
+      category: 'forensics',
+      description: 'AI-based forensic automation system processing UFDR reports of 50K+ artifacts (chats, contacts, logs, browser data) to generate actionable insights within 60 seconds. Features 10+ REST APIs, role-based dashboards for Investigators and Clients, reducing manual analysis time by 40+ hours per case.',
+      technologies: ['Python', 'NLP', 'UFDR', 'Cellebrite UFED', 'MongoDB', 'REST API'],
+      features: [
+        '50K+ artifacts processed per report',
+        '10+ REST APIs for automated evidence extraction',
+        '40+ hrs saved per case via role-based dashboards',
+        'Recognized as one of most efficient UFDR analysis tools'
+      ],
+      github: 'https://github.com/krishgupta2521',
+      demo: 'https://mranony.xyz',
+      status: 'completed',
+      year: 'Sep 2025'
     },
     {
       id: 3,
-      title: 'Portfolio Website',
-      category: 'web',
-      description: 'Modern, responsive portfolio website with hacker/coder aesthetic, featuring interactive animations and terminal-style UI.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React', 'Framer Motion', 'CSS3', 'JavaScript'],
-      features: ['Responsive design', 'Interactive animations', 'Terminal UI', 'Matrix rain effect'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      title: 'OreSense AI — LCA Automation Tool',
+      category: 'ai',
+      description: 'AI-driven Life Cycle Assessment (LCA) tool for the mining sector to evaluate environmental impact across ore extraction, processing, and logistics stages. Implemented automated sustainability scoring and compliance reporting aligned with global ESG & LCA standards. Reduced LCA reporting effort by 80%.',
+      technologies: ['Python', 'ML', 'LangChain', 'OpenAI API'],
+      features: [
+        '80% reduction in LCA reporting effort',
+        'Automated sustainability scoring & ESG compliance',
+        '65% improved evaluation accuracy',
+        'End-to-end workflow automation for rapid insights'
+      ],
+      github: 'https://github.com/krishgupta2521',
+      demo: 'https://mranony.xyz',
       status: 'completed',
-      year: '2024'
+      year: 'Oct 2025'
     },
     {
       id: 4,
-      title: 'Blockchain Voting System',
-      category: 'security',
-      description: 'Decentralized voting platform built on blockchain technology ensuring transparency, immutability, and voter privacy.',
-      image: '/api/placeholder/400/300',
-      technologies: ['Solidity', 'Web3.js', 'React', 'Ethereum', 'IPFS'],
-      features: ['Blockchain-based voting', 'Voter anonymity', 'Transparent results', 'Smart contracts'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      title: 'RAM Dump Collection Tool',
+      category: 'tools',
+      description: 'CLI tool to capture and structure 1,000+ memory pages for RAM forensics and debugging, supporting systems with 15GB+ physical memory. Improved memory scanning efficiency by 35% using optimized page iteration. Produced 2 cross-platform binaries for Windows and Linux forensic triage.',
+      technologies: ['C'],
+      features: [
+        '1,000+ memory pages captured & structured',
+        '35% improved scanning efficiency',
+        '2 cross-platform binaries (Windows & Linux)',
+        'Supports 15GB+ physical memory systems'
+      ],
+      github: 'https://github.com/krishgupta2521',
+      demo: 'https://github.com/krishgupta2521',
       status: 'completed',
-      year: '2023'
+      year: 'Dec 2023'
     },
-    {
-      id: 5,
-      title: 'Fitness Tracker Mobile App',
-      category: 'mobile',
-      description: 'Cross-platform mobile application for tracking fitness activities with AI-powered workout recommendations.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React Native', 'Node.js', 'MongoDB', 'TensorFlow Lite'],
-      features: ['Activity tracking', 'AI recommendations', 'Social features', 'Progress analytics'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-      status: 'completed',
-      year: '2023'
-    },
-    {
-      id: 6,
-      title: 'Cyber Defense Simulator',
-      category: 'game',
-      description: 'Educational game that teaches cybersecurity concepts through interactive scenarios and real-world attack simulations.',
-      image: '/api/placeholder/400/300',
-      technologies: ['Unity', 'C#', 'WebGL', 'Photon'],
-      features: ['Interactive scenarios', 'Real-time multiplayer', 'Educational content', 'Progress tracking'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-      status: 'in-progress',
-      year: '2024'
-    },
-    {
-      id: 7,
-      title: 'E-commerce Platform',
-      category: 'web',
-      description: 'Full-stack e-commerce solution with advanced features including AI-powered recommendations and secure payment processing.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React', 'Node.js', 'PostgreSQL', 'Stripe', 'Redis'],
-      features: ['AI recommendations', 'Secure payments', 'Inventory management', 'Analytics dashboard'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-      status: 'completed',
-      year: '2023'
-    },
-    {
-      id: 8,
-      title: 'Network Security Scanner',
-      category: 'security',
-      description: 'Comprehensive network security assessment tool that identifies vulnerabilities and provides detailed security reports.',
-      image: '/api/placeholder/400/300',
-      technologies: ['Python', 'Nmap', 'Django', 'PostgreSQL', 'Celery'],
-      features: ['Vulnerability scanning', 'Network mapping', 'Security reports', 'Automated assessments'],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-      status: 'completed',
-      year: '2023'
-    }
   ];
 
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
+  const filteredProjects = activeFilter === 'all'
+    ? projects
     : projects.filter(project => project.category === activeFilter);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
+      transition: { delayChildren: 0.3, staggerChildren: 0.2 }
     }
   };
 
@@ -142,10 +102,27 @@ const Projects = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
+      transition: { duration: 0.8, ease: "easeOut" }
+    }
+  };
+
+  const getCategoryIcon = (category) => {
+    switch (category) {
+      case 'security': return <FaShieldAlt />;
+      case 'forensics': return <FaBrain />;
+      case 'ai': return <FaRocket />;
+      case 'tools': return <FaCode />;
+      default: return <FaCode />;
+    }
+  };
+
+  const getCategoryColor = (category) => {
+    switch (category) {
+      case 'security': return '#00ff41';
+      case 'forensics': return '#00d4ff';
+      case 'ai': return '#ff6b35';
+      case 'tools': return '#a855f7';
+      default: return '#00ff41';
     }
   };
 
@@ -200,8 +177,10 @@ const Projects = () => {
               transition={{ duration: 0.3 }}
             >
               <div className="project-image">
-                <div className="project-placeholder">
-                  <FaCode className="placeholder-icon" />
+                <div className="project-placeholder" style={{ borderColor: getCategoryColor(project.category) }}>
+                  <div className="project-cat-icon" style={{ color: getCategoryColor(project.category) }}>
+                    {getCategoryIcon(project.category)}
+                  </div>
                   <span>{project.title}</span>
                 </div>
                 <div className="project-status">
@@ -220,7 +199,7 @@ const Projects = () => {
                 <p className="project-description">{project.description}</p>
 
                 <div className="project-features">
-                  <h4>Key Features:</h4>
+                  <h4>Key Highlights:</h4>
                   <ul>
                     {project.features.slice(0, 3).map((feature, index) => (
                       <li key={index}>{feature}</li>
@@ -271,15 +250,18 @@ const Projects = () => {
           viewport={{ once: true }}
         >
           <h3>Interested in collaborating?</h3>
-          <p>I'm always open to discussing new projects and opportunities.</p>
-          <motion.button
+          <p>I'm always open to discussing new cybersecurity projects, forensics challenges, and opportunities.</p>
+          <motion.a
+            href="https://github.com/krishgupta2521"
+            target="_blank"
+            rel="noopener noreferrer"
             className="cta-button"
             whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 0, 0.5)" }}
             whileTap={{ scale: 0.95 }}
           >
             <FaRocket />
-            Let's Build Something Amazing
-          </motion.button>
+            View All Projects on GitHub
+          </motion.a>
         </motion.div>
       </div>
     </section>

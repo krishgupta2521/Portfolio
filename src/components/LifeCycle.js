@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaTrophy, FaCode, FaShieldAlt, FaRocket, FaAward, FaLaptop } from 'react-icons/fa';
+import { FaGraduationCap, FaTrophy, FaShieldAlt, FaRocket, FaAward, FaLaptop, FaCode } from 'react-icons/fa';
 import './LifeCycle.css';
 
 const LifeCycle = () => {
@@ -9,126 +9,132 @@ const LifeCycle = () => {
   const categories = [
     { id: 'all', label: 'All', icon: FaCode },
     { id: 'education', label: 'Education', icon: FaGraduationCap },
-    { id: 'career', label: 'Career', icon: FaLaptop },
+    { id: 'career', label: 'Experience', icon: FaLaptop },
     { id: 'achievements', label: 'Achievements', icon: FaTrophy },
-    { id: 'projects', label: 'Projects', icon: FaRocket }
   ];
 
   const timelineEvents = [
     {
       id: 1,
       category: 'education',
-      year: '2020',
-      title: 'Started Computer Science Journey',
-      description: 'Began my formal education in Computer Science, learning the fundamentals of programming and algorithms.',
+      year: 'Apr 2020',
+      title: 'High School — Gitarattan Global School',
+      description: 'Completed High School Certification (CBSE) with 94% marks. Rohini, Delhi.',
       icon: FaGraduationCap,
-      achievements: ['First programming course completed', 'Discovered passion for coding'],
-      tags: ['Education', 'Programming', 'Algorithms']
+      achievements: ['94% in CBSE High School', 'Developed early interest in computers & tech'],
+      tags: ['CBSE', 'Education', 'Delhi']
     },
     {
       id: 2,
-      category: 'projects',
-      year: '2021',
-      title: 'First Web Development Project',
-      description: 'Built my first full-stack web application using HTML, CSS, JavaScript, and Node.js.',
-      icon: FaCode,
-      achievements: ['Learned full-stack development', 'Deployed first application'],
-      tags: ['Web Development', 'JavaScript', 'Node.js']
+      category: 'education',
+      year: 'Apr 2021',
+      title: 'Senior Secondary — Gitarattan Global School',
+      description: 'Completed Senior Secondary Certification (CBSE) with 89% marks. Rohini, Delhi.',
+      icon: FaGraduationCap,
+      achievements: ['89% in CBSE Senior Secondary', 'Focused on Science & Math'],
+      tags: ['CBSE', 'Senior Secondary', 'Delhi']
     },
     {
       id: 3,
       category: 'achievements',
-      year: '2021',
-      title: 'Hackathon Winner',
-      description: 'Won first place in a local hackathon with an innovative cybersecurity tool.',
+      year: 'Nov 2023',
+      title: 'HackBPIT 2023 — Finalist',
+      description: 'Advanced to the Final Presentation Round among top-performing teams at HackBPIT 2023.',
       icon: FaTrophy,
-      achievements: ['First place in hackathon', 'Cybersecurity expertise recognized'],
-      tags: ['Hackathon', 'Cybersecurity', 'Innovation']
+      achievements: ['Final Presentation Round qualifier', 'Top-performing team recognition'],
+      tags: ['Hackathon', 'HackBPIT', 'Finalist']
     },
     {
       id: 4,
-      category: 'education',
-      year: '2022',
-      title: 'Advanced Programming Concepts',
-      description: 'Mastered advanced programming concepts including data structures, algorithms, and software engineering principles.',
-      icon: FaGraduationCap,
-      achievements: ['Advanced algorithms certification', 'Software engineering principles'],
-      tags: ['Algorithms', 'Data Structures', 'Software Engineering']
+      category: 'achievements',
+      year: 'Dec 2023',
+      title: 'RAM Dump Collection Tool (C)',
+      description: 'Built a CLI tool to capture and structure 1,000+ memory pages for RAM forensics & debugging, supporting systems with 15GB+ physical memory.',
+      icon: FaShieldAlt,
+      achievements: ['1,000+ memory pages captured', '35% improved scanning efficiency', '2 cross-platform binaries'],
+      tags: ['C', 'Forensics', 'Memory Analysis', 'CLI']
     },
     {
       id: 5,
-      category: 'career',
-      year: '2022',
-      title: 'First Internship',
-      description: 'Started my first software development internship, working on real-world projects and learning industry practices.',
-      icon: FaLaptop,
-      achievements: ['Real-world project experience', 'Industry best practices learned'],
-      tags: ['Internship', 'Industry Experience', 'Team Collaboration']
+      category: 'education',
+      year: 'Aug 2023',
+      title: 'B.Tech CSE — Dronacharya College of Engineering',
+      description: 'Enrolled in B.Tech Computer Science & Engineering. Gurugram, Haryana. Currently pursuing degree with specialization in cybersecurity.',
+      icon: FaGraduationCap,
+      achievements: ['B.Tech Computer Science & Engineering', 'Cybersecurity specialization focus'],
+      tags: ['B.Tech', 'CSE', 'Dronacharya', 'Gurugram']
     },
     {
       id: 6,
-      category: 'projects',
-      year: '2022',
-      title: 'Open Source Contributions',
-      description: 'Started contributing to open source projects, building a strong portfolio and community presence.',
-      icon: FaRocket,
-      achievements: ['Multiple open source contributions', 'Community recognition'],
-      tags: ['Open Source', 'Community', 'GitHub']
+      category: 'career',
+      year: 'Aug 2024',
+      title: 'Technical Head — CyberCIA Forge',
+      description: 'Leading a cybersecurity community of 200+ students. Conducting workshops, CTFs, and hands-on security training. Spearheading collaboration with industry professionals, increasing member engagement and technical event participation by 70%.',
+      icon: FaLaptop,
+      achievements: ['200+ student community led', 'CTF and workshop leader', '70% increase in event participation'],
+      tags: ['Leadership', 'Cybersecurity', 'Community', 'CTF']
     },
     {
       id: 7,
       category: 'achievements',
-      year: '2023',
-      title: 'Cybersecurity Certification',
-      description: 'Earned professional certification in cybersecurity, specializing in ethical hacking and security analysis.',
-      icon: FaShieldAlt,
-      achievements: ['Professional certification earned', 'Ethical hacking expertise'],
-      tags: ['Cybersecurity', 'Certification', 'Ethical Hacking']
+      year: 'Apr 2025',
+      title: 'Hackaccino 2025 — GLITCH Finalist',
+      description: 'Reached the Finals at Hackaccino 2025 hosted by Bennett University, competing among 3600+ teams.',
+      icon: FaTrophy,
+      achievements: ['Top finalist among 3600+ teams', 'Bennett University Hackathon', 'Team GLITCH'],
+      tags: ['Hackathon', 'Hackaccino', 'Bennett University', 'Finalist']
     },
     {
       id: 8,
       category: 'career',
-      year: '2023',
-      title: 'Full-Stack Developer Role',
-      description: 'Landed my first full-time position as a full-stack developer, working on enterprise-level applications.',
-      icon: FaLaptop,
-      achievements: ['Full-time developer position', 'Enterprise application development'],
-      tags: ['Full-Stack', 'Enterprise', 'Career Growth']
+      year: 'Jun 2025',
+      title: 'Cybersecurity Intern — Haryana Police',
+      description: 'Assisted in vulnerability assessment and incident reporting. Analyzed digital evidence and system logs for cybercrime investigations. Gurugram, Haryana.',
+      icon: FaShieldAlt,
+      achievements: ['Vulnerability assessment & incident reporting', 'Digital evidence analysis', 'Cybercrime investigation support'],
+      tags: ['Cybersecurity', 'Haryana Police', 'Internship', 'Forensics']
     },
     {
       id: 9,
-      category: 'projects',
-      year: '2023',
-      title: 'AI/ML Project Launch',
-      description: 'Developed and launched a machine learning application that gained significant user adoption.',
-      icon: FaRocket,
-      achievements: ['ML application developed', 'Significant user adoption'],
-      tags: ['Machine Learning', 'AI', 'User Adoption']
+      category: 'achievements',
+      year: 'Jul 2025',
+      title: 'Google Cybersecurity Professional Certificate',
+      description: 'Completed 8-course program on Coursera covering threat analysis, SOC, SIEM, incident response, network defense, and security operations.',
+      icon: FaAward,
+      achievements: ['8-course professional certificate', 'SOC & SIEM coverage', 'Network defense & security ops'],
+      tags: ['Google', 'Coursera', 'Certification', 'Cybersecurity']
     },
     {
       id: 10,
+      category: 'career',
+      year: 'Aug 2025',
+      title: 'Digital Forensics Analyst - Enreach Solution',
+      description: 'Assisted in digital forensic investigations for high-profile cases in collaboration with DGGI, CBI, DRI, Income Tax Dept, and CCI. Conducted forensic analysis on laptops, mobile phones, external storage, and cloud data.',
+      icon: FaLaptop,
+      achievements: ['High-profile case investigations', 'Collaborated with CBI, DGGI, CCI', 'Multi-device forensic analysis'],
+      tags: ['DFIR', 'Forensics', 'CBI', 'Enreach Solution']
+    },
+    {
+      id: 11,
       category: 'achievements',
-      year: '2024',
-      title: 'Tech Conference Speaker',
-      description: 'Invited to speak at a major tech conference about cybersecurity best practices and modern development techniques.',
+      year: 'Feb 2026',
+      title: 'ISC2 Certified in Cybersecurity (CC)',
+      description: 'Earned the ISC2 CC certification, validating knowledge of cybersecurity principles, incident response, access control, and security best practices.',
       icon: FaAward,
-      achievements: ['Conference speaking opportunity', 'Industry recognition'],
-      tags: ['Speaking', 'Conference', 'Industry Recognition']
-    }
+      achievements: ['ISC2 CC Certified', 'Incident response expertise', 'Access control & security best practices'],
+      tags: ['ISC2', 'CC', 'Certification', 'Security']
+    },
   ];
 
-  const filteredEvents = activeCategory === 'all' 
-    ? timelineEvents 
+  const filteredEvents = activeCategory === 'all'
+    ? timelineEvents
     : timelineEvents.filter(event => event.category === activeCategory);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
+      transition: { delayChildren: 0.3, staggerChildren: 0.2 }
     }
   };
 
@@ -137,10 +143,7 @@ const LifeCycle = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
+      transition: { duration: 0.8, ease: "easeOut" }
     }
   };
 
@@ -154,7 +157,7 @@ const LifeCycle = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          Life Cycle & Journey
+          Journey & Experience
         </motion.h2>
 
         <motion.div
@@ -198,9 +201,9 @@ const LifeCycle = () => {
                 <div className="timeline-year">{event.year}</div>
                 <h3 className="timeline-title">{event.title}</h3>
                 <p className="timeline-description">{event.description}</p>
-                
+
                 <div className="timeline-achievements">
-                  <h4>Achievements:</h4>
+                  <h4>Highlights:</h4>
                   <ul>
                     {event.achievements.map((achievement, idx) => (
                       <li key={idx}>{achievement}</li>
@@ -228,32 +231,24 @@ const LifeCycle = () => {
           <h3>Journey Statistics</h3>
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-icon">
-                <FaCode />
-              </div>
-              <div className="stat-number">50+</div>
-              <div className="stat-label">Projects Completed</div>
+              <div className="stat-icon"><FaShieldAlt /></div>
+              <div className="stat-number">200+</div>
+              <div className="stat-label">Students Mentored</div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon">
-                <FaTrophy />
-              </div>
-              <div className="stat-number">15+</div>
-              <div className="stat-label">Awards & Certifications</div>
+              <div className="stat-icon"><FaTrophy /></div>
+              <div className="stat-number">3600+</div>
+              <div className="stat-label">Teams Competed Against</div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon">
-                <FaShieldAlt />
-              </div>
-              <div className="stat-number">3+</div>
-              <div className="stat-label">Years in Cybersecurity</div>
+              <div className="stat-icon"><FaAward /></div>
+              <div className="stat-number">2</div>
+              <div className="stat-label">Professional Certifications</div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon">
-                <FaRocket />
-              </div>
-              <div className="stat-number">1000+</div>
-              <div className="stat-label">Lines of Code Written</div>
+              <div className="stat-icon"><FaRocket /></div>
+              <div className="stat-number">70%</div>
+              <div className="stat-label">Event Participation Growth</div>
             </div>
           </div>
         </motion.div>

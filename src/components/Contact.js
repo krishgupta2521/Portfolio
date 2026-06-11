@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedin, FaTwitter, FaDiscord, FaTelegram } from 'react-icons/fa';
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedin, FaGlobe } from 'react-icons/fa';
 import './Contact.css';
 
 const Contact = () => {
@@ -17,29 +17,33 @@ const Contact = () => {
     {
       icon: FaEnvelope,
       label: 'Email',
-      value: 'contact@portfolio.dev',
-      link: 'mailto:contact@portfolio.dev'
+      value: 'krishgupta2521@gmail.com',
+      link: 'mailto:krishgupta2521@gmail.com'
     },
     {
       icon: FaPhone,
       label: 'Phone',
-      value: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
+      value: '+91 8800845699',
+      link: 'tel:+918800845699'
+    },
+    {
+      icon: FaGlobe,
+      label: 'Website',
+      value: 'mranony.xyz',
+      link: 'https://mranony.xyz'
     },
     {
       icon: FaMapMarkerAlt,
       label: 'Location',
-      value: 'San Francisco, CA',
-      link: 'https://maps.google.com'
+      value: 'Rohini, New Delhi, India',
+      link: 'https://maps.google.com/?q=Gurugram,Haryana'
     }
   ];
 
   const socialLinks = [
-    { icon: FaGithub, href: 'https://github.com', label: 'GitHub' },
-    { icon: FaLinkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: FaTwitter, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: FaDiscord, href: 'https://discord.com', label: 'Discord' },
-    { icon: FaTelegram, href: 'https://telegram.org', label: 'Telegram' }
+    { icon: FaGithub, href: 'https://github.com/krishgupta2521', label: 'GitHub' },
+    { icon: FaLinkedin, href: 'https://linkedin.com/in/krishggupta/', label: 'LinkedIn' },
+    { icon: FaGlobe, href: 'https://mranony.xyz', label: 'Website' },
   ];
 
   const handleInputChange = (e) => {
@@ -53,14 +57,12 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-      
-      // Reset status after 3 seconds
       setTimeout(() => setSubmitStatus(null), 3000);
     }, 2000);
   };
@@ -69,10 +71,7 @@ const Contact = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
+      transition: { delayChildren: 0.3, staggerChildren: 0.2 }
     }
   };
 
@@ -81,10 +80,7 @@ const Contact = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
+      transition: { duration: 0.8, ease: "easeOut" }
     }
   };
 
@@ -112,20 +108,21 @@ const Contact = () => {
             <motion.div className="contact-intro" variants={itemVariants}>
               <h3>Let's Connect</h3>
               <p>
-                I'm always interested in new opportunities, collaborations, and interesting projects. 
-                Whether you have a question, want to work together, or just want to say hi, 
-                feel free to reach out!
+                Whether you're interested in cybersecurity collaboration, forensic investigation tools, 
+                CTF challenges, or just want to talk security — feel free to reach out!
               </p>
             </motion.div>
 
             <motion.div className="contact-details" variants={itemVariants}>
-              {contactInfo.map((info, index) => (
+              {contactInfo.map((info) => (
                 <motion.a
                   key={info.label}
                   href={info.link}
                   className="contact-item"
                   whileHover={{ scale: 1.05, x: 10 }}
                   transition={{ duration: 0.3 }}
+                  target={info.label === 'Website' ? '_blank' : undefined}
+                  rel={info.label === 'Website' ? 'noopener noreferrer' : undefined}
                 >
                   <div className="contact-icon">
                     <info.icon />
@@ -139,7 +136,7 @@ const Contact = () => {
             </motion.div>
 
             <motion.div className="social-links" variants={itemVariants}>
-              <h4>Follow Me</h4>
+              <h4>Find Me Online</h4>
               <div className="social-grid">
                 {socialLinks.map((social, index) => (
                   <motion.a
@@ -208,7 +205,7 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    placeholder="What's this about?"
+                    placeholder="Cybersecurity collaboration, CTF, Forensics..."
                   />
                 </div>
 
@@ -271,17 +268,17 @@ const Contact = () => {
           <div className="terminal-footer">
             <div className="terminal-line">
               <span className="prompt">$</span>
-              <span className="command">echo "Thanks for visiting my portfolio!"</span>
+              <span className="command">echo "Thanks for visiting Krish's portfolio!"</span>
             </div>
-            <div className="terminal-output">Thanks for visiting my portfolio!</div>
+            <div className="terminal-output">Thanks for visiting Krish's portfolio!</div>
             <div className="terminal-line">
               <span className="prompt">$</span>
               <span className="command">cat /dev/motivation</span>
             </div>
             <div className="terminal-output">
-              "The best way to predict the future is to create it."<br/>
-              "Code is poetry written in logic."<br/>
-              "Security is not a product, but a process."
+              "Security is not a product, but a process." — Bruce Schneier<br/>
+              "The quieter you become, the more you can hear." — Kali Linux motto<br/>
+              "In cybersecurity, the only safe computer is one that's turned off — and even then..."
             </div>
             <div className="terminal-line">
               <span className="prompt">$</span>

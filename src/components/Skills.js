@@ -1,65 +1,71 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  FaReact, FaNodeJs, FaPython, FaJs, FaHtml5, FaCss3Alt, 
-  FaGitAlt, FaDocker, FaAws, FaLinux, FaShieldAlt, FaDatabase,
-  FaCode, FaTerminal, FaRocket, FaBrain, FaLock, FaServer
+import {
+  FaReact, FaNodeJs, FaPython, FaJs, FaHtml5,
+  FaGitAlt, FaDocker, FaLinux, FaShieldAlt, FaDatabase,
+  FaCode, FaTerminal, FaRocket, FaBrain, FaLock, FaServer, FaWifi
 } from 'react-icons/fa';
 import './Skills.css';
 
 const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('frontend');
+  const [activeCategory, setActiveCategory] = useState('security');
 
   const categories = [
-    { id: 'frontend', label: 'Frontend', icon: FaCode },
-    { id: 'backend', label: 'Backend', icon: FaServer },
-    { id: 'tools', label: 'Tools & DevOps', icon: FaTerminal },
-    { id: 'security', label: 'Security', icon: FaShieldAlt }
+    { id: 'security', label: 'Security & DFIR', icon: FaShieldAlt },
+    { id: 'languages', label: 'Languages', icon: FaCode },
+    { id: 'tools', label: 'Tools & OS', icon: FaTerminal },
+    { id: 'web', label: 'Web & Databases', icon: FaServer },
   ];
 
   const skills = {
-    frontend: [
-      { name: 'React', level: 95, icon: FaReact, color: '#61DAFB' },
-      { name: 'JavaScript', level: 90, icon: FaJs, color: '#F7DF1E' },
-      { name: 'HTML5', level: 95, icon: FaHtml5, color: '#E34F26' },
-      { name: 'CSS3', level: 90, icon: FaCss3Alt, color: '#1572B6' },
-      { name: 'TypeScript', level: 85, icon: FaCode, color: '#3178C6' },
-      { name: 'Vue.js', level: 80, icon: FaCode, color: '#4FC08D' }
+    security: [
+      { name: 'Wireshark', level: 90, icon: FaWifi, color: '#1679A7' },
+      { name: 'Nmap', level: 88, icon: FaShieldAlt, color: '#00FF41' },
+      { name: 'Burp Suite', level: 85, icon: FaLock, color: '#FF6633' },
+      { name: 'Metasploit', level: 80, icon: FaRocket, color: '#E34234' },
+      { name: 'Cellebrite / UFED', level: 82, icon: FaShieldAlt, color: '#0077CC' },
+      { name: 'FTK Imager', level: 80, icon: FaBrain, color: '#7B2FBE' },
+      { name: 'Nessus', level: 75, icon: FaShieldAlt, color: '#00BFA5' },
+      { name: 'Autopsy', level: 78, icon: FaLock, color: '#FF8C00' },
+      { name: 'SIEM / Log Analysis', level: 83, icon: FaTerminal, color: '#00D4FF' },
+      { name: 'Penetration Testing', level: 84, icon: FaShieldAlt, color: '#FF4444' },
+      { name: 'OWASP Top 10', level: 87, icon: FaLock, color: '#FFA500' },
+      { name: 'OSINT', level: 88, icon: FaBrain, color: '#4CAF50' },
     ],
-    backend: [
-      { name: 'Node.js', level: 90, icon: FaNodeJs, color: '#339933' },
-      { name: 'Python', level: 85, icon: FaPython, color: '#3776AB' },
-      { name: 'Express.js', level: 88, icon: FaCode, color: '#000000' },
-      { name: 'MongoDB', level: 80, icon: FaDatabase, color: '#47A248' },
-      { name: 'PostgreSQL', level: 75, icon: FaDatabase, color: '#336791' },
-      { name: 'REST APIs', level: 90, icon: FaCode, color: '#FF6B6B' }
+    languages: [
+      { name: 'Python', level: 88, icon: FaPython, color: '#3776AB' },
+      { name: 'Java', level: 78, icon: FaCode, color: '#E76F00' },
+      { name: 'Bash / Shell', level: 85, icon: FaTerminal, color: '#00FF41' },
+      { name: 'SQL', level: 80, icon: FaDatabase, color: '#00758F' },
+      { name: 'JavaScript', level: 82, icon: FaJs, color: '#F7DF1E' },
+      { name: 'HTML / CSS', level: 85, icon: FaHtml5, color: '#E34F26' },
+      { name: 'C', level: 75, icon: FaCode, color: '#A8B9CC' },
     ],
     tools: [
-      { name: 'Git', level: 95, icon: FaGitAlt, color: '#F05032' },
+      { name: 'Linux (Ubuntu/Kali)', level: 90, icon: FaLinux, color: '#FCC624' },
+      { name: 'Git / GitHub', level: 88, icon: FaGitAlt, color: '#F05032' },
       { name: 'Docker', level: 80, icon: FaDocker, color: '#2496ED' },
-      { name: 'AWS', level: 75, icon: FaAws, color: '#FF9900' },
-      { name: 'Linux', level: 85, icon: FaLinux, color: '#FCC624' },
-      { name: 'CI/CD', level: 70, icon: FaRocket, color: '#00D4AA' },
-      { name: 'Kubernetes', level: 65, icon: FaCode, color: '#326CE5' }
+      { name: 'VirtualBox', level: 85, icon: FaServer, color: '#183A61' },
+      { name: 'TryHackMe', level: 88, icon: FaShieldAlt, color: '#C11111' },
+      { name: 'Windows Forensics', level: 82, icon: FaCode, color: '#0078D6' },
+      { name: 'TCP/IP / DNS / VPN', level: 84, icon: FaWifi, color: '#00D4AA' },
+      { name: 'CCNA-level Networking', level: 78, icon: FaWifi, color: '#049FD9' },
     ],
-    security: [
-      { name: 'Ethical Hacking', level: 85, icon: FaShieldAlt, color: '#00FF00' },
-      { name: 'Penetration Testing', level: 80, icon: FaLock, color: '#FF0000' },
-      { name: 'Cryptography', level: 75, icon: FaBrain, color: '#8A2BE2' },
-      { name: 'Network Security', level: 82, icon: FaShieldAlt, color: '#00BFFF' },
-      { name: 'OWASP', level: 88, icon: FaShieldAlt, color: '#FFA500' },
-      { name: 'Security Auditing', level: 78, icon: FaLock, color: '#DC143C' }
-    ]
+    web: [
+      { name: 'React.js', level: 82, icon: FaReact, color: '#61DAFB' },
+      { name: 'Node.js', level: 78, icon: FaNodeJs, color: '#339933' },
+      { name: 'MongoDB', level: 75, icon: FaDatabase, color: '#47A248' },
+      { name: 'REST API', level: 80, icon: FaCode, color: '#FF6B6B' },
+      { name: 'LangChain / OpenAI', level: 72, icon: FaBrain, color: '#412991' },
+      { name: 'NLP / ML', level: 70, icon: FaBrain, color: '#FF6F00' },
+    ],
   };
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.1
-      }
+      transition: { delayChildren: 0.3, staggerChildren: 0.1 }
     }
   };
 
@@ -68,10 +74,7 @@ const Skills = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
+      transition: { duration: 0.8, ease: "easeOut" }
     }
   };
 
@@ -134,12 +137,12 @@ const Skills = () => {
                   <span className="skill-level">{skill.level}%</span>
                 </div>
               </div>
-              
+
               <div className="skill-progress-container">
                 <div className="skill-progress-bar">
                   <motion.div
                     className="skill-progress-fill"
-                    style={{ 
+                    style={{
                       background: `linear-gradient(90deg, ${skill.color}, ${skill.color}80)`,
                       boxShadow: `0 0 20px ${skill.color}40`
                     }}
@@ -149,10 +152,6 @@ const Skills = () => {
                     viewport={{ once: true }}
                   />
                 </div>
-              </div>
-
-              <div className="skill-description">
-                {getSkillDescription(skill.name, activeCategory)}
               </div>
             </motion.div>
           ))}
@@ -168,39 +167,31 @@ const Skills = () => {
           <h3>Skills Overview</h3>
           <div className="summary-grid">
             <div className="summary-item">
-              <div className="summary-icon">
-                <FaCode />
-              </div>
+              <div className="summary-icon"><FaShieldAlt /></div>
               <div className="summary-content">
-                <h4>Full-Stack Development</h4>
-                <p>Proficient in both frontend and backend technologies with 3+ years of experience</p>
+                <h4>Cybersecurity & DFIR</h4>
+                <p>ISC2 CC certified. Proficient in vulnerability assessment, digital forensics, OSINT, and ethical hacking</p>
               </div>
             </div>
             <div className="summary-item">
-              <div className="summary-icon">
-                <FaShieldAlt />
-              </div>
+              <div className="summary-icon"><FaBrain /></div>
               <div className="summary-content">
-                <h4>Cybersecurity</h4>
-                <p>Specialized in ethical hacking, penetration testing, and security auditing</p>
+                <h4>Digital Forensics</h4>
+                <p>Real-world forensic investigations with Cellebrite UFED, FTK Imager, Autopsy on multi-device evidence</p>
               </div>
             </div>
             <div className="summary-item">
-              <div className="summary-icon">
-                <FaRocket />
-              </div>
+              <div className="summary-icon"><FaCode /></div>
               <div className="summary-content">
-                <h4>DevOps & Cloud</h4>
-                <p>Experience with containerization, CI/CD pipelines, and cloud platforms</p>
+                <h4>Development</h4>
+                <p>Full-stack capable with React, Node.js, Python, MongoDB, Docker. Built tools used by 200+ analysts</p>
               </div>
             </div>
             <div className="summary-item">
-              <div className="summary-icon">
-                <FaBrain />
-              </div>
+              <div className="summary-icon"><FaLinux /></div>
               <div className="summary-content">
-                <h4>Problem Solving</h4>
-                <p>Strong analytical skills and ability to tackle complex technical challenges</p>
+                <h4>Networking & OS</h4>
+                <p>Linux (Ubuntu/Kali/RHEL), TCP/IP, DNS, VPN, CCNA-level networking, and CLI expertise</p>
               </div>
             </div>
           </div>
@@ -208,45 +199,6 @@ const Skills = () => {
       </div>
     </section>
   );
-};
-
-const getSkillDescription = (skillName, category) => {
-  const descriptions = {
-    frontend: {
-      'React': 'Building dynamic user interfaces with modern React patterns and hooks',
-      'JavaScript': 'Advanced ES6+ features, async programming, and modern frameworks',
-      'HTML5': 'Semantic markup, accessibility, and modern web standards',
-      'CSS3': 'Advanced styling, animations, and responsive design principles',
-      'TypeScript': 'Type-safe development with enhanced IDE support and better maintainability',
-      'Vue.js': 'Progressive framework for building user interfaces with reactive components'
-    },
-    backend: {
-      'Node.js': 'Server-side JavaScript development with Express and other frameworks',
-      'Python': 'Versatile programming for web development, automation, and data analysis',
-      'Express.js': 'Fast, unopinionated web framework for Node.js applications',
-      'MongoDB': 'NoSQL database design and management with Mongoose ODM',
-      'PostgreSQL': 'Relational database design, optimization, and complex queries',
-      'REST APIs': 'Designing and implementing RESTful web services and APIs'
-    },
-    tools: {
-      'Git': 'Version control, branching strategies, and collaborative development',
-      'Docker': 'Containerization and microservices architecture',
-      'AWS': 'Cloud computing services and infrastructure management',
-      'Linux': 'System administration and command-line proficiency',
-      'CI/CD': 'Automated testing, building, and deployment pipelines',
-      'Kubernetes': 'Container orchestration and scalable application deployment'
-    },
-    security: {
-      'Ethical Hacking': 'Authorized penetration testing and vulnerability assessment',
-      'Penetration Testing': 'Systematic security testing and vulnerability identification',
-      'Cryptography': 'Encryption algorithms, digital signatures, and secure communications',
-      'Network Security': 'Firewall configuration, intrusion detection, and network monitoring',
-      'OWASP': 'Web application security standards and best practices',
-      'Security Auditing': 'Comprehensive security assessment and compliance verification'
-    }
-  };
-
-  return descriptions[category]?.[skillName] || 'Advanced proficiency in this technology';
 };
 
 export default Skills;
